@@ -1,5 +1,6 @@
 *{
     margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -28,6 +29,7 @@ header {
 .nav-itens {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 36px;
 }
 
@@ -58,7 +60,41 @@ h2 {
     border-radius: 100%;
     flex-shrink: 0;
     aspect-ratio: 1/1;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 0 20px rgba(162, 0, 255, 0.25); /* brilho roxo suave inicial */
 }
+
+.foto-perfil {
+    width: 250px;
+    border-radius: 50%;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 
+        0 0 15px rgba(174, 0, 255, 0.5),
+        0 0 30px rgba(255, 0, 255, 0.3);
+    animation: cyberPulse 3s infinite;
+}
+
+.left:hover .foto-perfil {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 25px rgba(174, 0, 255, 0.9),
+        0 0 60px rgba(255, 0, 255, 0.7),
+        0 0 100px rgba(255, 0, 255, 0.5);
+}
+
+/* animação cyberpunk pulsante */
+@keyframes cyberPulse {
+    0% {
+        box-shadow: 0 0 20px rgba(174, 0, 255, 0.4), 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 35px rgba(255, 0, 255, 0.8), 0 0 80px rgba(255, 0, 255, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(174, 0, 255, 0.4), 0 0 40px rgba(255, 0, 255, 0.2);
+    }
+}
+
 
 .inicio {
     display: flex;
@@ -181,8 +217,12 @@ h3 {
     gap: 30px;
     align-items: center;
     justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
-
+.program-fullstack:hover, .trab-equipe:hover, .autodidata:hover, .SENAI:hover, .pensa-critico:hover, .comunicacao:hover {
+    transform: translateY(-10px); /* sobe suavemente */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4); /* destaque com sombra */
+}
 .topico-right {
     width: 400px;
     gap: 20px;
@@ -214,7 +254,6 @@ h5 {
     padding: 100px 50px;
     border-bottom: 1px solid #9127DE;
 }
-
 .proj-itens {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -222,7 +261,6 @@ h5 {
     gap: 15px;
     flex-shrink: 0;
 }
-
 .proj-card {
     background-color: #402358;
     border-bottom: 1px solid white;
@@ -232,16 +270,19 @@ h5 {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.proj-card:hover {
+    transform: translateY(-10px); /* sobe suavemente */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4); /* destaque com sombra */
 }
 .proj-itens :hover {
     background-color: #a60ccc;
     background-color: #a102c9;
 }
-
 .proj-card p {
     text-align: center;
 }
-
 .projetos p{
     color: #FFF;
     font-family: Inter;
@@ -251,12 +292,10 @@ h5 {
     line-height: normal;
     line-height: 70px;
 }
-
 .proj-itens p:hover {
     color: #d8acf7;
     text-shadow: 0 4px 4px #7B7B7B;
 }
-
 .contato {
     display: flex;
     align-items: center;
@@ -265,7 +304,6 @@ h5 {
     padding: 100px 50px;
     border-bottom: 1px solid #9127DE;
 }
-
 .redes-sociais {
     display: flex;
     align-items: center;
@@ -273,13 +311,17 @@ h5 {
     gap: 70px;
     margin-top: 50px;
 }
-
 .email, .telefone, .linkedin, .github {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.email:hover, .telefone:hover, .linkedin:hover, .github:hover {
+    transform: translateY(-10px); /* sobe suavemente */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4); /* destaque com sombra */
 }
 
 .email p, .telefone p, .linkedin p, .github p {
@@ -326,24 +368,19 @@ footer p {
 }
 
 @media (max-width:768px){
-    *{
-        margin: 0;
-        padding: 0;
-    }
     body{
         width: 100vw;
     }
     header {
         display: flex;
         align-items: center;
-        justify-content: space-around;
-        width: 100%;
+        justify-content: space-between;
+        width: 100vw;
 /*         gap: 20px;
  */    }
     .nav-itens {
-        gap: 5px;
+        gap: 7px;
     }
-
     .nav-itens a, h2 {
         font-size: 16px;
     }
@@ -353,36 +390,37 @@ footer p {
         justify-content: center;
         flex-direction: column;
         gap: 30px;
+        padding: 100px 0px;
     }
     .foto-perfil {
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 300px;
+        width: 200px;
         border-radius: 100%;
         flex-shrink: 0;
     }
-    .right, h1{
+    .right{
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
         width: 300px;
     }
-    .subtitulo {
-        padding: 0;
-    }
+    h1 {font-size: 52px;}
+    .subtitulo {padding: 0; font-size: 22px;}
+    .desc {font-size: 24px; text-align: center;}
     .sobre {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        width: 100wh;
+        width: 100vw;
         gap: 30px;
+        padding: 50px;
     }
-    .sobre-p {
-        width: 400px;
-    }
+    .sobre p {font-size: 8px;}
+    .sobre-p {width: 300px;}
     .habilidades {
         display: flex;
         align-items: center;
@@ -393,6 +431,7 @@ footer p {
     }
     .habilidades h3 {
         width: 300px;
+        text-align: center;
     }
     .topicos{
         display: flex;
@@ -404,7 +443,6 @@ footer p {
     .topico-right {
         width: 200px;
     }
-
     .projetos {
         display: flex;
         align-items: center;
@@ -412,6 +450,19 @@ footer p {
         flex-direction: column;
         width: 100wh;
         gap: 30px;
+    }
+    .proj-itens {
+        display: grid;
+        grid-template-columns: repeat(1, auto);
+    }
+    .proj-card {
+        width: 160px;
+        height: 90px;
+    }
+    .proj-card p {
+        font-size: 14px;
+        text-align: center;
+        line-height: 30px;
     }
     .contato {
         display: flex;
@@ -432,17 +483,16 @@ footer p {
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        width: 100wh;
+        width: 100vw;
+        height: 80px;
         gap: 30px;
     }
-    footer p {
-        font-style: 10px;
-    }
+    footer p {font-size: 18px;}
     h3 {
         color: #BB5DFF;
-        margin-bottom: 50px;
+        margin-bottom: 10px;
         font-family: "Londrina Solid";
-        font-size: 54px;
+        font-size: 38px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
@@ -456,4 +506,5 @@ footer p {
         font-weight: 400;
         line-height: normal;
     }
+    h6 { font-size: 24px;}
 }
